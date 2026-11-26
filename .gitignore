@@ -1,0 +1,14 @@
+# Compiled Java files
+*.class
+out/
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ctxt
+package.bluej
+
+# Operating system files
+.DS_Store
