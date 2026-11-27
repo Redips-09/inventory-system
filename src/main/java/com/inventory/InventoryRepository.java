@@ -1,5 +1,8 @@
+package com.inventory;
 import java.util.HashMap;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class InventoryRepository{
 
 	private final HashMap<Integer, Product> productMap;

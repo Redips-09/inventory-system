@@ -1,3 +1,5 @@
+package  com.inventory;
+
 public class main {
     public static void main(String[] args) {
         Product p = new Product(1, 10, "Keyboard", 29.99);
