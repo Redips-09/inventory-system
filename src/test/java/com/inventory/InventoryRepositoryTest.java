@@ -1,5 +1,6 @@
 package com.inventory;
-
+import com.inventory.exception.DuplicateProductException;
+import com.inventory.exception.ProductNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,7 +53,7 @@ class InventoryRepositoryTest {
    	Product t = new Product(1,1,"test-product",1.00);
 	repository.addProduct(t);
 	assertThrows(
-      		IllegalArgumentException.class, () -> repository.addProduct(t)
+      		DuplicateProductException.class, () -> repository.addProduct(t)
         );
      }
 
@@ -64,7 +65,9 @@ class InventoryRepositoryTest {
 
      @Test
       void badRetrievalTest(){
-	assertThrows(IllegalArgumentException.class, () -> repository.getProduct(3));
+	assertThrows(
+		ProductNotFoundException.class, () -> repository.getProduct(3)
+	);
       }
 
 }
